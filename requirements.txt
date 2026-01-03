@@ -1,0 +1,20 @@
+torch==2.0.1
+transformers==4.30.2
+peft==0.6.2
+accelerate==0.20.3
+# 用于创建API服务 (可选，这里用FastAPI作为例子)
+fastapi>=0.95.0
+uvicorn[standard]>=0.22.0
+# 用于处理数据和编码 (通常transformers会自动安装，但明确列出更安全)
+tokenizers>=0.13.0
+
+
+# requirements.txt (before)
+# requests==2.28.1
+# numpy==1.22.0
+# some_other_package>=1.0.0
+
+# requirements.txt (after)
+requests
+numpy
+some_other_package

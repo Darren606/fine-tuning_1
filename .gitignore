@@ -1,0 +1,33 @@
+# 创建 .gitignore 文件，忽略不需要上传的文件
+@"
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+.ENV/
+.conda/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+*.temp
+offload_temp/
+debug_api.py
+tiny_api.py
+test_*.py
+*_api.py
+*.ipynb
+*.ipynb_checkpoints/
+node_modules/
+dist/
+build/
+"@ | Out-File -FilePath .gitignore -Encoding utf8

@@ -1,0 +1,186 @@
+(venv) PS D:\FT\123> python debug_api.py
+Detected accelerate version: 1.12.0
+Detected bitsandbytes version: N/A
+Detected datasets version: 4.4.2
+Detected jinja2 version: 3.1.6
+Detected pandas version: 2.3.3
+Detected psutil version: 7.2.1
+Detected safetensors version: 0.7.0
+Detected scipy version: 1.15.3
+Detected sentencepiece version: 0.2.1
+Detected tokenizers version: 0.22.1
+Detected torchaudio version: 2.9.1+cpu
+Detected torchvision version: 0.24.1+cpu
+Detected torch version: 2.9.1+cpu
+Successfully imported pydantic version 2.12.5
+Successfully imported pydantic version 0.128.0
+Successfully imported pydantic version 0.40.0
+Detected PIL version 12.0.0
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+Detected torch version: 2.9.1+cpu
+
+============================================================
+[🚀] DEBUG MODE SERVER STARTING
+============================================================
+• Model: TinyLlama/TinyLlama-1.1B-Chat-v0.3
+• Endpoint: http://localhost:7863/generate (POST)
+• Memory available: 2.5GB
+• First request will trigger model loading
+============================================================
+
+DEBUG:asyncio:Using proactor: IocpProactor
+INFO:     Started server process [31088]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:7863 (Press CTRL+C to quit)
+INFO:debug_api:[📥] Request received: 'Hello...' (max_tokens=10)
+INFO:debug_api:[🔄] Loading model for first request...
+INFO:debug_api:==================================================
+INFO:debug_api:[🔍] ATTEMPTING TO LOAD MODEL
+INFO:debug_api:[💻] System: AMD64, OS: Windows
+INFO:debug_api:[🧠] Target model: TinyLlama/TinyLlama-1.1B-Chat-v0.3 (1.1GB)
+INFO:debug_api:==================================================
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 2.5GB, Used: 11.3GB (81.9%)
+INFO:debug_api:[⏳] Loading tokenizer...
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): huggingface.co:443
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v0.3/resolve/main/tokenizer_config.json HTTP/1.1" 307 0
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/1ea93498c83d6d5aece90cf3b160aadf9f8875f8/tokenizer_config.json HTTP/1.1" 200 0
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "GET /api/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/tree/main/additional_chat_templates?recursive=False&expand=False HTTP/1.1" 404 64
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "GET /api/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/tree/main?recursive=True&expand=False HTTP/1.1" 200 1726
+loading file tokenizer.model from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\tokenizer.model
+loading file tokenizer.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\tokenizer.json
+loading file added_tokens.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\added_tokens.json
+loading file special_tokens_map.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\special_tokens_map.json
+loading file tokenizer_config.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\tokenizer_config.json
+loading file chat_template.jinja from cache at None
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+INFO:debug_api:[✅] Tokenizer loaded in 1.4s
+INFO:debug_api:[⏳] Loading model with memory optimization...
+INFO:debug_api:    • Using low_cpu_mem_usage=True
+INFO:debug_api:    • Using torch.float32 precision
+INFO:debug_api:    • CPU-only mode
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v0.3/resolve/main/config.json HTTP/1.1" 307 0
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/1ea93498c83d6d5aece90cf3b160aadf9f8875f8/config.json HTTP/1.1" 200 0
+loading configuration file config.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\config.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+Model config LlamaConfig {
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 1,
+  "dtype": "float32",
+  "eos_token_id": 2,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 5632,
+  "max_position_embeddings": 2048,
+  "mlp_bias": false,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 22,
+  "num_key_value_heads": 4,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_scaling": null,
+  "rope_theta": 10000.0,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.3",
+  "use_cache": false,
+  "vocab_size": 32003
+}
+
+Detected torch version: 2.9.1+cpu
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v0.3/resolve/main/model.safetensors HTTP/1.1" 302 0
+DEBUG:filelock:Attempting to acquire lock 2174107752320 on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\9209352cbc866e6a17eb3eef83f8532b016267e57b6d28c553589990da8899a4.lock
+DEBUG:filelock:Lock 2174107752320 acquired on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\9209352cbc866e6a17eb3eef83f8532b016267e57b6d28c553589990da8899a4.lock
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "GET /api/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/xet-read-token/1ea93498c83d6d5aece90cf3b160aadf9f8875f8 HTTP/1.1" 200 365
+model.safetensors: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 4.40G/4.40G [01:48<00:00, 40.6MB/s]
+D:\FT\123\venv\lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+DEBUG:filelock:Attempting to release lock 2174107752320 on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\9209352cbc866e6a17eb3eef83f8532b016267e57b6d28c553589990da8899a4.lock
+DEBUG:filelock:Lock 2174107752320 released on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\9209352cbc866e6a17eb3eef83f8532b016267e57b6d28c553589990da8899a4.lock
+loading weights file model.safetensors from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\model.safetensors
+Instantiating LlamaForCausalLM model under default dtype torch.float32.
+Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "use_cache": false
+}
+
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v0.3/resolve/main/generation_config.json HTTP/1.1" 307 0
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/1ea93498c83d6d5aece90cf3b160aadf9f8875f8/generation_config.json HTTP/1.1" 200 0
+DEBUG:filelock:Attempting to acquire lock 2173699141312 on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\acf2f68b3392a6c3027f158bcd47e3a93675bbd0.lock
+DEBUG:filelock:Lock 2173699141312 acquired on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\acf2f68b3392a6c3027f158bcd47e3a93675bbd0.lock
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "GET /api/resolve-cache/models/TinyLlama/TinyLlama-1.1B-Chat-v0.3/1ea93498c83d6d5aece90cf3b160aadf9f8875f8/generation_config.json HTTP/1.1" 200 68
+generation_config.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████| 68.0/68.0 [00:00<00:00, 68.2kB/s]
+DEBUG:filelock:Attempting to release lock 2173699141312 on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\acf2f68b3392a6c3027f158bcd47e3a93675bbd0.lock
+DEBUG:filelock:Lock 2173699141312 released on C:\Users\L\.cache\huggingface\hub\.locks\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\acf2f68b3392a6c3027f158bcd47e3a93675bbd0.lock
+loading configuration file generation_config.json from cache at C:\Users\L\.cache\huggingface\hub\models--TinyLlama--TinyLlama-1.1B-Chat-v0.3\snapshots\1ea93498c83d6d5aece90cf3b160aadf9f8875f8\generation_config.json
+Generate config GenerationConfig {
+  "max_new_tokens": 32
+}
+
+DEBUG:urllib3.connectionpool:https://huggingface.co:443 "HEAD /TinyLlama/TinyLlama-1.1B-Chat-v0.3/resolve/main/custom_generate/generate.py HTTP/1.1" 404 0
+Could not locate the custom_generate/generate.py inside TinyLlama/TinyLlama-1.1B-Chat-v0.3.
+INFO:debug_api:[✅] Model loaded in 113.7s
+INFO:debug_api:[🔧] Running memory cleanup
+INFO:debug_api:[✅] Model validation passed
+INFO:debug_api:==================================================
+INFO:debug_api:[🎉] SUCCESS! Model is ready for inference
+INFO:debug_api:==================================================
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 0.5GB, Used: 13.3GB (96.4%)
+WARNING:debug_api:[⚠️] Low memory! Attempting to proceed anyway...
+INFO:debug_api:[🔄] Starting generation...
+INFO:debug_api:[✅] Generated in 5.5s: 'Hello World!
+Hello World is a simple text-...'
+INFO:     127.0.0.1:50078 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55373 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55374 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49162 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49162 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:debug_api:[📥] Request received: 'who are u?...' (max_tokens=10)
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 2.3GB, Used: 11.5GB (83.2%)
+INFO:debug_api:[🧹] Memory sufficient for generation
+INFO:debug_api:[🔄] Starting generation...
+INFO:debug_api:[✅] Generated in 4.4s: 'who are u?
+I am a student who is learning about th...'
+INFO:     127.0.0.1:62081 - "POST /generate?prompt=who%20are%20u%3F&max_tokens=10 HTTP/1.1" 200 OK
+INFO:debug_api:[📥] Request received: 'what is your name...' (max_tokens=10)
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 2.4GB, Used: 11.4GB (82.7%)
+INFO:debug_api:[🧹] Memory sufficient for generation
+INFO:debug_api:[🔄] Starting generation...
+INFO:debug_api:[✅] Generated in 4.2s: 'what is your name?
+I am Jake. What are you...'
+INFO:     127.0.0.1:62083 - "POST /generate?prompt=what%20is%20your%20name&max_tokens=10 HTTP/1.1" 200 OK
+INFO:debug_api:[📥] Request received: 'Hello...' (max_tokens=10)
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 2.5GB, Used: 11.3GB (81.7%)
+INFO:debug_api:[🧹] Memory sufficient for generation
+INFO:debug_api:[🔄] Starting generation...
+INFO:debug_api:[✅] Generated in 3.5s: 'Hello World!
+Hello! I'm an A...'
+INFO:     127.0.0.1:62037 - "POST /generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61657 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61657 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:debug_api:[📥] Request received: 'what can you do...' (max_tokens=20)
+INFO:debug_api:[MEMORY] Total: 13.8GB, Available: 2.6GB, Used: 11.2GB (80.9%)
+INFO:debug_api:[🧹] Memory sufficient for generation
+INFO:debug_api:[🔄] Starting generation...
+INFO:debug_api:[✅] Generated in 7.8s: 'what can you do to help?
+Knowledge is power. We ca...'
+INFO:     127.0.0.1:60873 - "POST /generate?prompt=what%20can%20you%20do&max_tokens=20 HTTP/1.1" 200 OK
